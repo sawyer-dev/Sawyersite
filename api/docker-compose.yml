@@ -1,0 +1,28 @@
+# Deploy as a Portainer stack (or `docker compose up -d`). Set the variables from .env.example.
+services:
+  api:
+    image: ${API_IMAGE:-ghcr.io/sawyer-dev/sawyersite-api:latest}
+    container_name: sawyersite-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_PORT: 3000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-120}
+      DB_HOST: ${DB_HOST:?set DB_HOST to the Postgres container name or alias}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+    ports:
+      - '${API_HOST_PORT:-3000}:3000'
+    networks:
+      - postgres
+
+networks:
+  postgres:
+    external: true
+    name: ${POSTGRES_NETWORK:?set POSTGRES_NETWORK to the existing Postgres network name}

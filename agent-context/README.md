@@ -17,9 +17,9 @@ Tracked plans, decisions, and progress for agent-assisted development. This keep
 
 ## Index
 
-| Plan                                                           | Status   |
-| -------------------------------------------------------------- | -------- |
-| [Self-hosted Fastify API](plans/2026-12-29-self-hosted-api.md) | proposed |
+| Plan                                                           | Status      |
+| -------------------------------------------------------------- | ----------- |
+| [Self-hosted Fastify API](plans/2026-12-29-self-hosted-api.md) | in progress |
 
 | Decision                                                                |
 | ----------------------------------------------------------------------- |
